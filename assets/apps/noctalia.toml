@@ -131,7 +131,7 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
         background = false
-        image_path = "/home/icedtea/nixos/assets/me.jpg"
+        image_path = "/home/icedtea/nixos/assets/images/me.jpg"
         opacity = 1.0
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
@@ -169,7 +169,7 @@ wallpaper_scheme = "m3-rainbow"
 enabled = true
 
     [wallpaper.default]
-    path = "~/nixos/assets/wall.jpg"
+    path = "~/nixos/assets/images/wall.jpg"
 
 [widget.brightness]
 show_label = false

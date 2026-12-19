@@ -1,7 +1,7 @@
 { pkgs, ... }: {
   xdg.configFile = {
-    "niri/config.kdl".source = ../assets/niri.kdl;
-    "noctalia/settings.toml".source = ../assets/noctalia.toml;
+    "niri/config.kdl".source = ../assets/apps/niri.kdl;
+    "noctalia/settings.toml".source = ../assets/apps/noctalia.toml;
   };
 
   xdg.mimeApps =

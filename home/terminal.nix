@@ -50,6 +50,27 @@ let
       repo=$1; shift 1;
       git clone "https://github.com/$repo.git" $@;
     }
+
+
+    proxy-on() {
+      local url="http://192.168.49.1:8228"
+      export http_proxy="$url" https_proxy="$url"
+      export HTTP_PROXY="$url" HTTPS_PROXY="$url"
+      export no_proxy="127.0.0.1,localhost,::1,192.168.49.1"
+      export NO_PROXY="127.0.0.1,localhost,::1,192.168.49.1"
+
+      sudo systemctl set-environment http_proxy="$url" https_proxy="$url" HTTP_PROXY="$url" HTTPS_PROXY="$url"
+      sudo systemctl restart nix-daemon
+      echo "Proxy ON (Shell + nix-daemon): $url"
+    }
+
+    proxy-off() {
+      unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY no_proxy NO_PROXY
+
+      sudo systemctl unset-environment http_proxy https_proxy HTTP_PROXY HTTPS_PROXY
+      sudo systemctl restart nix-daemon
+      echo "Proxy OFF (Shell + nix-daemon)"
+    }
   '';
 in
 {

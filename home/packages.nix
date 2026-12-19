@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   home.file = {
-    ".local/share/fonts/Garamond-Math.otf".source = ../assets/Garamond-Math.otf;
+    ".local/share/fonts/Garamond-Math.otf".source = ../assets/fonts/Garamond-Math.otf;
   };
 
   home.pointerCursor = {
