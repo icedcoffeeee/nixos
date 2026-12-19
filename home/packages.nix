@@ -24,5 +24,9 @@
     zapzap
     zotero
     kdePackages.kdenlive
+    # Needed once to set a blank password on the login keyring: with
+    # fingerprint login PAM never supplies the keyring password, so a
+    # password-protected keyring prompts after every boot login.
+    seahorse
   ];
 }

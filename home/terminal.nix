@@ -26,6 +26,7 @@ let
 
     ".." = "cd ..";
     open = "xdg-open";
+    cargo = "cargo blaze ";
     camset = "sudo modprobe v4l2loopback";
     cam0 = ''
       scrcpy --v4l2-sink=/dev/video0 \

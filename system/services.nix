@@ -9,6 +9,11 @@
     greeter-args = "";
     settings = {
       user.default = user;
+      # Fingerprint-only login at the greeter: start PAM (pam_fprintd in the
+      # greetd stack) as soon as the password step appears, so a scan alone
+      # logs in without pressing Enter / submitting the (empty) password
+      # first. Password stays as fallback if the scan fails or times out.
+      auth.auto_start_pam = true;
       auth.allow_empty_password = true;
 
       output.scale = 1;

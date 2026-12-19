@@ -1,10 +1,4 @@
-{
-  inputs,
-  pkgs,
-  system,
-  user,
-  ...
-}:
+{ pkgs, user, ... }:
 {
   imports = [
     # impure! needs a minimal nixos config
@@ -29,7 +23,6 @@
   programs.niri.package = pkgs.niri.overrideAttrs (old: {
     doCheck = false;
   });
-
 
   programs.zsh.enable = true;
   programs.nix-ld.enable = true; # for uv

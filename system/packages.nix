@@ -42,6 +42,7 @@ in
     btop
     cairo
     curl
+    fd
     ffmpeg
     gh
     git
@@ -61,6 +62,7 @@ in
     pango
     ripgrep
     scrcpy
+    tack
     tree
     tree-sitter
     unzip

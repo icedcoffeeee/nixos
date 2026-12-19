@@ -21,6 +21,11 @@ widget_spacing = 10
 sunrise = "07:00"
 sunset = "00:00"
 
+[lockscreen]
+# Unlock after lock/suspend-resume by fingerprint alone (Noctalia claims the
+# reader itself over D-Bus via fprintd; password remains only as fallback).
+fingerprint = true
+
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
@@ -126,7 +131,7 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
         background = false
-        image_path = "/home/icedtea/nixos/assets/mai-senpai.png"
+        image_path = "/home/icedtea/nixos/assets/me.jpg"
         opacity = 1.0
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
