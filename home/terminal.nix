@@ -14,9 +14,10 @@ let
     rgf = "rg --files|rg ";
     rmf = "rm -rf ";
 
-    ns = "nix-shell";
-    nrs = "nixos-rebuild switch --flake ~/nixos --impure";
-    ncg = "nix-collect-garbage -d && sudo /run/current-system/bin/switch-to-configuration boot";
+    ns = "nom-shell";
+    nd = "nom develop";
+    nrs = "nixos-rebuild switch --flake ~/nixos --impure |& nom";
+    ncg = "nix-collect-garbage -d && sudo /run/current-system/bin/switch-to-configuration boot |& nom";
 
     s = "sudo ";
     v = "nvim";

@@ -56,6 +56,7 @@ in
     lazydocker
     lazygit
     libsecret
+    nix-output-monitor
     noctalia
     p7zip
     pandoc
