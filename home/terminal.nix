@@ -42,6 +42,9 @@ let
   };
 
   extra = ''
+    bindkey -M viins '^R' history-incremental-search-backward
+    bindkey -M vicmd '^R' history-incremental-search-backward
+
     export PATH=$PATH:/home/icedtea/.local/bin
     export PATH=$PATH:/home/icedtea/.cargo/bin
     export PATH=$PATH:/home/icedtea/.bun/bin
