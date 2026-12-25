@@ -64,6 +64,7 @@ in
     ripgrep
     scrcpy
     tack
+    tailscale
     tree
     tree-sitter
     unzip
