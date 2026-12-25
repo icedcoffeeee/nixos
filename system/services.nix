@@ -3,6 +3,7 @@
   services.udisks2.enable = true;
   services.upower.enable = true;
   services.blueman.enable = true;
+  services.tailscale.enable = true;
 
   services.displayManager.noctalia-greeter = {
     enable = true;
