@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }: {
+{ pkgs, ... }: {
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
@@ -30,14 +30,13 @@
       main = {
         capslock = "layer(control)";
         leftcontrol = "layer(meta)";
-        leftmeta = "layer(capslock)";
+        leftmeta = "capslock";
 
         # Alt+H/J/K/L -> arrow keys (left/down/up/right)
-        # (keyd uses "alt" modifier notation)
-        "alt+h" = "left";
-        "alt+j" = "down";
-        "alt+k" = "up";
-        "alt+l" = "right";
+        "leftalt+h" = "left";
+        "leftalt+j" = "down";
+        "leftalt+k" = "up";
+        "leftalt+l" = "right";
       };
     };
   };
