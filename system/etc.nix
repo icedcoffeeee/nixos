@@ -1,10 +1,4 @@
-{
-  config,
-  pkgs,
-  host,
-  ...
-}:
-{
+{ host, ... }: {
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -16,7 +10,8 @@
   networking.hostName = host;
   networking.networkmanager.enable = true;
   networking.hosts = {
-    "192.168.0.133" = [ "server" ];
+    "192.168.0.113" = [ "hydrogen" ];
+    "192.168.0.135" = [ "helium" ];
   };
 
   time.timeZone = "Asia/Kuala_Lumpur";

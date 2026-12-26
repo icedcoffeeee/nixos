@@ -2,7 +2,7 @@
   programs.fastfetch.enable = true;
   programs.fastfetch.settings = {
     logo = {
-      source = ../assets/images/mai-senpai.png;
+      source = ../assets/images/me.jpg;
       type = "kitty";
       width = 20;
       padding = {

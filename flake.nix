@@ -29,52 +29,58 @@
     inputs:
     let
       user = "icedtea";
-      host = "nixos";
+      hosts = [
+        "hydrogen" # main laptop
+        "helium" # server laptop
+      ];
       system = "x86_64-linux";
     in
     {
-      nixosConfigurations.${host} = inputs.nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = {
-          inherit
-            inputs
-            system
-            user
-            host
-            ;
-        };
-        modules = [
-          inputs.niri.nixosModules.niri
-          inputs.home-manager.nixosModules.home-manager
-          inputs.noctalia-greeter.nixosModules.default
-          inputs.flatpak.nixosModules.default
-          ./system
+      nixosConfigurations = inputs.nixpkgs.lib.genAttrs hosts (
+        host:
+        inputs.nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit
+              inputs
+              system
+              user
+              host
+              ;
+          };
+          modules = [
+            inputs.niri.nixosModules.niri
+            inputs.home-manager.nixosModules.home-manager
+            inputs.noctalia-greeter.nixosModules.default
+            inputs.flatpak.nixosModules.default
+            ./system
 
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = {
-                inherit
-                  inputs
-                  system
-                  user
-                  host
-                  ;
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = {
+                  inherit
+                    inputs
+                    system
+                    user
+                    host
+                    ;
+                };
               };
-            };
 
-            home-manager.users.${user} = {
-              home.stateVersion = "25.11";
+              home-manager.users.${user} = {
+                home.stateVersion = "25.11";
 
-              imports = [
-                inputs.nixvim.homeModules.nixvim
-                inputs.noctalia.homeModules.default
-                ./home
-              ];
-            };
-          }
-        ];
-      };
+                imports = [
+                  inputs.nixvim.homeModules.nixvim
+                  inputs.noctalia.homeModules.default
+                  ./home
+                ];
+              };
+            }
+          ];
+        }
+      );
     };
 }

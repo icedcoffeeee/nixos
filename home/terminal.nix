@@ -1,4 +1,4 @@
-{ ... }:
+{ host, ... }:
 let
   aliases = {
     ga = "git add";
@@ -16,7 +16,7 @@ let
 
     ns = "nom-shell";
     nd = "nom develop";
-    nrs = "nixos-rebuild switch --flake ~/nixos --impure |& nom";
+    nrs = "nixos-rebuild switch --flake ~/nixos#${host} --impure |& nom";
     ncg = "nix-collect-garbage -d && sudo /run/current-system/bin/switch-to-configuration boot |& nom";
 
     s = "sudo ";

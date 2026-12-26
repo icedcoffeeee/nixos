@@ -49,6 +49,7 @@ in
     gpu-screen-recorder
     docker-compose
     hyprshade
+    inetutils
     jq
     killall
     kitty
