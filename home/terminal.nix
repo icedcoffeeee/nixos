@@ -89,7 +89,7 @@ in
   programs.zsh = {
     enable = true;
     shellAliases = aliases;
-    envExtra = extra ++ ''
+    envExtra = extra + ''
       bindkey -M viins '^R' history-incremental-search-backward
       bindkey -M vicmd '^R' history-incremental-search-backward
     '';
