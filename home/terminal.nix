@@ -16,7 +16,6 @@ let
 
     ns = "nom-shell";
     nd = "nom develop";
-    nrs = "nixos-rebuild switch --flake ~/nixos#${host} --impure |& nom";
     ncg = "nix-collect-garbage -d && sudo /run/current-system/bin/switch-to-configuration boot |& nom";
 
     s = "sudo ";
@@ -42,13 +41,16 @@ let
   };
 
   extra = ''
-    bindkey -M viins '^R' history-incremental-search-backward
-    bindkey -M vicmd '^R' history-incremental-search-backward
-
     export PATH=$PATH:/home/icedtea/.local/bin
     export PATH=$PATH:/home/icedtea/.cargo/bin
     export PATH=$PATH:/home/icedtea/.bun/bin
     export PATH=$PATH:/home/icedtea/go/bin
+
+    function nrs() {
+      local target=''${1:-${host}};
+      if [ $# -gt 0 ]; then shift; fi
+      nixos-rebuild switch --flake ~/nixos#$target "$@" |& nom;
+    }
 
     function ghc() {
       repo=$1; shift 1;
@@ -87,6 +89,9 @@ in
   programs.zsh = {
     enable = true;
     shellAliases = aliases;
-    envExtra = extra;
+    envExtra = extra ++ ''
+      bindkey -M viins '^R' history-incremental-search-backward
+      bindkey -M vicmd '^R' history-incremental-search-backward
+    '';
   };
 }

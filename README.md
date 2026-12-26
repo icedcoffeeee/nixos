@@ -14,7 +14,7 @@
     chmod +x ./install.sh
     ./install.sh
     ```
-1. when vim opens, change your user and hostname.
+1. when vim opens, change your user and add your hostname to `hosts` in `flake.nix` (the script already generated `hosts/<hostname>/hardware-configuration.nix`).
 1. wait for build (20GB build)
 1. reboot!
 

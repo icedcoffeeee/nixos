@@ -1,9 +1,6 @@
 { pkgs, user, ... }:
 {
   imports = [
-    # impure! needs a minimal nixos config
-    /etc/nixos/hardware-configuration.nix
-
     ./hardware.nix
     ./overlays.nix
     ./packages.nix

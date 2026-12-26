@@ -53,6 +53,7 @@
             inputs.home-manager.nixosModules.home-manager
             inputs.noctalia-greeter.nixosModules.default
             inputs.flatpak.nixosModules.default
+            ./hosts/${host}/hardware-configuration.nix
             ./system
 
             {
