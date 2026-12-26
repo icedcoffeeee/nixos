@@ -46,12 +46,6 @@ let
     export PATH=$PATH:/home/icedtea/.bun/bin
     export PATH=$PATH:/home/icedtea/go/bin
 
-    function nrs() {
-      local target=''${1:-${host}};
-      if [ $# -gt 0 ]; then shift; fi
-      nixos-rebuild switch --flake ~/nixos#$target "$@" |& nom;
-    }
-
     function ghc() {
       repo=$1; shift 1;
       git clone "https://github.com/$repo.git" $@;

@@ -2,10 +2,19 @@
   inputs,
   system,
   pkgs,
+  user,
+  host,
   ...
 }:
 let
   noctalia = inputs.noctalia.packages.${system}.default;
+
+  # a real executable (not a shell function) so `sudo nrs` / `s nrs` can find it
+  nrs = pkgs.writeShellScriptBin "nrs" ''
+    target=''${1:-${host}}
+    if [ $# -gt 0 ]; then shift; fi
+    nixos-rebuild switch --flake /home/${user}/nixos#$target "$@" |& nom
+  '';
 in
 {
   environment.systemPackages = with pkgs; [
@@ -37,6 +46,7 @@ in
     ))
 
     # utilities
+    nrs
     android-tools
     appimage-run
     btop
